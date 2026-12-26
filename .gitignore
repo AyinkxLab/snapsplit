@@ -1,0 +1,9 @@
+models/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+tmp/
+.godmode/
+*.egg-info/
