@@ -1,5 +1,153 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>SnapSplit</title></head>
-<body><h1>SnapSplit</h1><p>Loading…</p></body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SnapSplit — split the receipt, not the friendship</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="brand">SnapSplit</p>
+      <h1>Split the receipt, not the friendship.</h1>
+      <p class="lede">Photograph a receipt. A local VisionPsy2 model reads it, the app checks the arithmetic, and everyone sees exactly what they owe. Nothing leaves your machine.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card" aria-labelledby="upload-heading">
+      <h2 id="upload-heading"><span class="step">1</span> Upload a receipt</h2>
+      <div class="upload-row">
+        <label class="dropzone" id="dropzone" for="file-input">
+          <span class="dropzone-title">Choose a photo or drop it here</span>
+          <span class="dropzone-hint">JPEG, PNG or WebP, up to 10 MB</span>
+          <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp">
+        </label>
+        <figure class="preview" id="preview-wrap" hidden>
+          <img id="preview" alt="Selected receipt preview">
+        </figure>
+      </div>
+      <div class="actions">
+        <button id="read-btn" type="button" class="primary" disabled>Read receipt</button>
+        <p id="upload-status" class="status" role="status" aria-live="polite">Checking the local model…</p>
+      </div>
+    </section>
+
+    <section class="card" id="receipt-card" aria-labelledby="receipt-heading" hidden>
+      <h2 id="receipt-heading"><span class="step">2</span> Check the receipt</h2>
+      <p class="subtle">The model can misread a blurry or crumpled receipt. Fix anything that looks wrong before splitting.</p>
+
+      <div id="issues" class="issues" aria-live="polite"></div>
+
+      <div class="field-grid">
+        <label class="field">
+          <span>Merchant</span>
+          <input id="merchant-input" type="text" maxlength="120" autocomplete="off">
+        </label>
+        <label class="field narrow">
+          <span>Currency</span>
+          <input id="currency-input" type="text" maxlength="8" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="table-scroll">
+        <table class="edit-table">
+          <caption class="visually-hidden">Receipt items</caption>
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">Qty</th>
+              <th scope="col">Unit price</th>
+              <th scope="col">Line total</th>
+              <th scope="col"><span class="visually-hidden">Remove</span></th>
+            </tr>
+          </thead>
+          <tbody id="items-body"></tbody>
+        </table>
+      </div>
+      <button id="add-item-btn" type="button" class="ghost">+ Add item</button>
+
+      <div class="field-grid totals-grid">
+        <label class="field">
+          <span>Subtotal</span>
+          <input id="subtotal-input" type="text" inputmode="decimal" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Tax</span>
+          <input id="tax-input" type="text" inputmode="decimal" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Tip</span>
+          <input id="tip-input" type="text" inputmode="decimal" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Total</span>
+          <input id="total-input" type="text" inputmode="decimal" autocomplete="off">
+        </label>
+      </div>
+
+      <details class="raw" id="raw-wrap" hidden>
+        <summary>Raw model output</summary>
+        <pre id="raw-text"></pre>
+      </details>
+    </section>
+
+    <section class="card" id="split-card" aria-labelledby="split-heading" hidden>
+      <h2 id="split-heading"><span class="step">3</span> Who is splitting?</h2>
+      <label class="field" for="people-input">
+        <span>People</span>
+        <input id="people-input" type="text" value="You, Friend" autocomplete="off" aria-describedby="people-hint">
+      </label>
+      <p id="people-hint" class="subtle">Separate names with commas. Up to 20 people.</p>
+
+      <div id="assignments" class="assignments"></div>
+
+      <div class="actions">
+        <button id="split-btn" type="button" class="primary">Split the bill</button>
+        <p id="split-error" class="status error" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <section class="card result-card" id="result" aria-labelledby="result-heading" hidden>
+      <h2 id="result-heading"><span class="step">4</span> What everyone owes</h2>
+      <div id="unassigned-warning" class="warning" hidden></div>
+      <div class="table-scroll">
+        <table class="result-table">
+          <caption class="visually-hidden">Per-person totals</caption>
+          <thead>
+            <tr>
+              <th scope="col">Person</th>
+              <th scope="col">Items</th>
+              <th scope="col">Subtotal</th>
+              <th scope="col">Tax</th>
+              <th scope="col">Tip</th>
+              <th scope="col">Total</th>
+            </tr>
+          </thead>
+          <tbody id="result-body"></tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" colspan="2">Grand total</th>
+              <td id="grand-subtotal"></td>
+              <td id="grand-tax"></td>
+              <td id="grand-tip"></td>
+              <td id="grand-total"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="subtle">Totals add up to items + tax + tip to the exact cent. Service charges printed on the receipt may be included by the model as tax or tip; check the fields above.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Runs locally with llama.cpp and qvac/VisionPsy2-850M. Your receipt image is deleted from the server after each request.</p>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
 </html>
