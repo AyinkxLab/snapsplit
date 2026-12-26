@@ -14,12 +14,23 @@ def _issue(code: str, severity: str, message: str, item_index: int | None = None
     return issue
 
 
+def _num(value) -> int | float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return 0
+    return value
+
+
 def validate_receipt(receipt: dict) -> list[dict]:
-    items = receipt.get("items") or []
-    tax = receipt.get("tax_cents") or 0
-    tip = receipt.get("tip_cents") or 0
+    if not isinstance(receipt, dict):
+        receipt = {}
+    raw_items = receipt.get("items")
+    items = [item for item in raw_items if isinstance(item, dict)] if isinstance(raw_items, list) else []
+    tax = _num(receipt.get("tax_cents") or 0)
+    tip = _num(receipt.get("tip_cents") or 0)
     subtotal = receipt.get("subtotal_cents")
+    subtotal = None if subtotal is None else _num(subtotal)
     total = receipt.get("total_cents")
+    total = None if total is None else _num(total)
     issues: list[dict] = []
 
     if not items:
@@ -32,13 +43,13 @@ def validate_receipt(receipt: dict) -> list[dict]:
     item_sum = 0
     for index, item in enumerate(items):
         qty = item.get("qty", 1)
-        unit = item.get("unit_price_cents", 0) or 0
-        line = item.get("line_total_cents", 0) or 0
+        unit = _num(item.get("unit_price_cents", 0) or 0)
+        line = _num(item.get("line_total_cents", 0) or 0)
         item_sum += line
 
         try:
             expected_line = float(qty) * unit
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             expected_line = unit
         if abs(expected_line - line) > ITEM_LINE_TOLERANCE:
             issues.append(

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import re
-from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from decimal import Decimal, DecimalException, InvalidOperation, ROUND_HALF_UP
 
 _CURRENCY_CHARS = "$€£¥₦#"
 _CENT = Decimal("0.01")
@@ -14,7 +14,7 @@ def parse_money_cents(value) -> int | None:
     if value is None or isinstance(value, bool):
         return None
     if isinstance(value, int):
-        return value * 100
+        return value * 100 if abs(value) <= 10**13 else None
     text = str(value).strip()
     if not text:
         return None
@@ -40,18 +40,18 @@ def parse_money_cents(value) -> int | None:
         else:
             text = text.replace(",", "")
     elif "," in text:
-        if re.fullmatch(r"\d+,\d{2}", text):
+        if re.fullmatch(r"\d+,\d{1,2}", text):
             text = text.replace(",", ".")
         else:
             text = text.replace(",", "")
 
     try:
         amount = Decimal(text)
-    except InvalidOperation:
+        if not amount.is_finite() or amount.adjusted() > 15:
+            return None
+        cents = int((amount * 100).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+    except (InvalidOperation, DecimalException, OverflowError, ValueError):
         return None
-    if not amount.is_finite():
-        return None
-    cents = int((amount * 100).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
     return -cents if negative else cents
 
 
@@ -97,9 +97,9 @@ def _qty(value) -> tuple[Decimal, int | float]:
     else:
         try:
             d = Decimal(str(value).strip())
-            if not d.is_finite() or d <= 0:
+            if not d.is_finite() or d <= 0 or d > 999:
                 d = Decimal("1")
-        except (InvalidOperation, ValueError):
+        except (InvalidOperation, DecimalException, ValueError):
             d = Decimal("1")
     number = int(d) if d == d.to_integral_value() else float(d)
     return d, number
@@ -121,10 +121,16 @@ def normalize_receipt(data: dict) -> dict:
             if unit is None and line is None:
                 unit, line = 0, 0
             elif line is None:
-                line = int((qty_dec * unit).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+                try:
+                    line = int((qty_dec * unit).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+                except (InvalidOperation, DecimalException, OverflowError):
+                    line = 0
             elif unit is None:
-                per = Decimal(line) / qty_dec
-                unit = int(per.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+                try:
+                    per = Decimal(line) / qty_dec
+                    unit = int(per.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+                except (InvalidOperation, DecimalException, OverflowError):
+                    unit = 0
             name = str(raw_item.get("name") or "").strip() or f"Item {len(items) + 1}"
             items.append(
                 {

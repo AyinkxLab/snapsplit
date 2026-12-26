@@ -125,9 +125,9 @@ def test_one_person_owes_everything():
         {"people": ["A"], "items": [item("X", -100)]},
         {"people": ["A"], "items": [item("", 100)]},
         {"people": ["A"], "items": [item("x" * 121, 100)]},
-        {"people": ["A"], "items": [item("X", 100_001)]},
+        {"people": ["A"], "items": [item("X", 10_000_001)]},
         {"people": ["A"], "items": [item("X", True)]},
-        {"people": ["A"], "items": [item("X", 100)], "tax_cents": 100_001},
+        {"people": ["A"], "items": [item("X", 100)], "tax_cents": 10_000_001},
         {"people": ["A"], "items": "nope"},
         {"people": ["A"], "items": [item("X", 100)], "assignments": [[0, 0]]},
     ],
@@ -161,3 +161,13 @@ def test_sum_invariant():
                 person["items_subtotal_cents"] + person["tax_share_cents"] + person["tip_share_cents"]
             )
             assert person["items_subtotal_cents"] == sum(line["amount_cents"] for line in person["items"])
+
+def test_split_allows_amounts_up_to_design_limit():
+    result = split_bill(["A"], [item("Laptop", 1_000_001)], [[0]], 0, 0)
+    assert result["grand_total_cents"] == 1_000_001
+    result = split_bill(["A"], [item("Laptop", 9_999_999)], [[0]], 10_000_000, 10_000_000)
+    assert result["grand_total_cents"] == 29_999_999
+    with pytest.raises(SplitError):
+        split_bill(["A"], [item("Gold", 10_000_001)], [[0]], 0, 0)
+    with pytest.raises(SplitError):
+        split_bill(["A"], [item("Gold", 100)], [[0]], 10_000_001, 0)

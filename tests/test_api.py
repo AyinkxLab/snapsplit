@@ -22,8 +22,17 @@ def ready(monkeypatch):
     monkeypatch.setattr(app_module, "model_status", lambda: {"ready": True, "missing": [], "hint": ""})
 
 
-def upload(name="receipt.png", data=b"fake", content_type="image/png"):
-    return {"image": (name, data, content_type)}
+def png_bytes():
+    from io import BytesIO
+    from PIL import Image
+
+    buf = BytesIO()
+    Image.new("RGB", (2, 2), "white").save(buf, "PNG")
+    return buf.getvalue()
+
+
+def upload(name="receipt.png", data=None, content_type="image/png"):
+    return {"image": (name, png_bytes() if data is None else data, content_type)}
 
 
 def test_index_served():
@@ -152,3 +161,13 @@ def test_extract_with_real_model():
     response = client.post("/api/extract", files={"image": ("receipt_clean.png", (ROOT / "examples" / "receipt_clean.png").read_bytes(), "image/png")})
     assert response.status_code == 200, response.text
     assert response.json()["receipt"]["total_cents"] is not None
+
+
+def test_extract_rejects_non_image_bytes_declared_as_png(monkeypatch):
+    ready(monkeypatch)
+    called = []
+    monkeypatch.setattr(app_module, "run_extraction", lambda path: called.append(path) or CLEAN_RECEIPT)
+    response = client.post("/api/extract", files=upload(data=b"this is plain text, not a png"))
+    assert response.status_code == 400, response.text
+    assert response.json()["error"] == "bad_upload"
+    assert called == []

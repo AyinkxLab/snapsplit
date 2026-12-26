@@ -94,3 +94,11 @@ def test_tax_tip_total_check_uses_tip():
     assert validate_receipt(receipt(tip_cents=30, total_cents=800)) == []
     issues = validate_receipt(receipt(tip_cents=30, total_cents=770))
     assert [i["code"] for i in issues] == ["TOTAL_MISMATCH"]
+
+def test_extreme_and_wrong_shapes_do_not_crash():
+    items = [{"name": "X", "qty": 10**400, "unit_price_cents": 1, "line_total_cents": 1}]
+    issues = validate_receipt({"items": items, "tax_cents": 0, "tip_cents": 0, "subtotal_cents": None, "total_cents": 1})
+    assert isinstance(issues, list)
+    assert isinstance(validate_receipt({"items": "nope", "total_cents": "abc"}), list)
+    assert isinstance(validate_receipt("not a dict"), list)
+    assert isinstance(validate_receipt({"items": [None, 3], "total_cents": 500}), list)

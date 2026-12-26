@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-MAX_ITEM_CENTS = 100_000
-MAX_POOL_CENTS = 100_000
+MAX_ITEM_CENTS = 10_000_000
+MAX_POOL_CENTS = 10_000_000
 
 
 class SplitError(ValueError):

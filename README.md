@@ -94,8 +94,9 @@ uv pip install -e . pytest httpx
 #    Windows CPU build used for the recorded results:
 #    https://github.com/ggml-org/llama.cpp/releases/download/b11938/llama-b11938-bin-win-cpu-x64.zip
 #    Extract the zip so that models\bin\llama-mtmd-cli.exe exists next to its DLLs.
-#    (Linux/macOS: use the matching b11938 release archive from
-#     https://github.com/ggml-org/llama.cpp/releases/tag/b11938 and put llama-mtmd-cli in models/bin/.)
+#    (Linux/macOS: download the matching b11938 release archive from
+#     https://github.com/ggml-org/llama.cpp/releases/tag/b11938, extract it, and copy
+#     llama-mtmd-cli plus every shared library beside it from the archive into models/bin/.)
 
 # 4. Run the app
 .venv\Scripts\python.exe -m snapsplit
@@ -150,7 +151,7 @@ No test needs network access. The real-model smoke test takes ~30 s on CPU.
 | `GET /` | — | `200` HTML page | — |
 | `GET /api/health` | — | `200 {"ready": true, "missing": [], "hint": ""}` | `503 {"ready": false, "missing": [...], "hint": "..."}` |
 | `POST /api/extract` | multipart field `image` (JPEG/PNG/WebP, ≤ 10 MB) | `200 {"receipt": {...}, "issues": [...], "raw_text": "...", "elapsed_ms": 26725}` | `400 {"error": "bad_upload", "message": "..."}`, `422 {"error": "extraction_failed", "message": "...", "raw_text": "..."}`, `502 {"error": "model_error", "message": "..."}`, `503 {"error": "model_unavailable", "message": "..."}` |
-| `POST /api/split` | `{"people": ["You","Friend"], "items": [{"name": "Rice", "line_total_cents": 500}], "assignments": [[0],[1]], "tax_cents": 120, "tip_cents": 160}` | `200 {"people": [...], "grand_total_cents": 1880, "unassigned_warnings": []}` | `422 {"error": "invalid_request", "message": "..."}` |
+| `POST /api/split` | `{"people": ["You","Friend"], "items": [{"name": "Rice", "line_total_cents": 500}], "assignments": [[0]], "tax_cents": 120, "tip_cents": 160}` | `200 {"people": [...], "grand_total_cents": 780, "unassigned_warnings": []}` | `422 {"error": "invalid_request", "message": "..."}` |
 
 Notes:
 
