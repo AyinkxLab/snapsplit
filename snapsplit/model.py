@@ -67,7 +67,6 @@ def build_command(image_path):
         "--image", str(image_path),
         "-p", PROMPT,
         "--jinja",
-        "--chat-template-kwargs", '{"enable_thinking": false}',
         "--temp", "0",
         "-n", "512",
         "-t", threads,

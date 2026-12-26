@@ -12,15 +12,15 @@ def test_command_flags(monkeypatch, tmp_path):
     monkeypatch.setenv("SNAPSPLIT_THREADS", "4")
     cmd = model.build_command("receipt.png")
     assert cmd[0] == str(tmp_path / "llama.exe")
-    for flag in ("-m", "--mmproj", "--image", "-p", "--temp", "--jinja", "--chat-template-kwargs", "-n", "-t"):
+    for flag in ("-m", "--mmproj", "--image", "-p", "--temp", "--jinja", "-n", "-t"):
         assert flag in cmd
+    # b11938 llama-mtmd-cli rejects --chat-template-kwargs; the bundled template emits no thinking block.
+    assert "--chat-template-kwargs" not in cmd
     assert cmd[cmd.index("-m") + 1] == str(tmp_path / "model.gguf")
     assert cmd[cmd.index("--mmproj") + 1] == str(tmp_path / "mmproj.gguf")
     assert cmd[cmd.index("--image") + 1] == "receipt.png"
     assert cmd[cmd.index("-p") + 1] == model.PROMPT
     assert cmd[cmd.index("--temp") + 1] == "0"
-    kwargs = cmd[cmd.index("--chat-template-kwargs") + 1]
-    assert '"enable_thinking"' in kwargs and "false" in kwargs
     assert cmd[cmd.index("-t") + 1] == "4"
 
 
