@@ -1,0 +1,45 @@
+{
+  "receipt": {
+    "merchant": "MAMA'S KITCHEN",
+    "currency": "USD",
+    "items": [
+      {
+        "name": "Jollof Rice",
+        "qty": 2,
+        "unit_price_cents": 650,
+        "line_total_cents": 1300
+      },
+      {
+        "name": "Grilled Chicken",
+        "qty": 1,
+        "unit_price_cents": 800,
+        "line_total_cents": 800
+      },
+      {
+        "name": "Fried Plantain",
+        "qty": 1,
+        "unit_price_cents": 350,
+        "line_total_cents": 350
+      },
+      {
+        "name": "Soft Drink",
+        "qty": 2,
+        "unit_price_cents": 150,
+        "line_total_cents": 300
+      }
+    ],
+    "subtotal_cents": 2750,
+    "tax_cents": 206,
+    "tip_cents": 0,
+    "total_cents": 3256
+  },
+  "issues": [
+    {
+      "code": "TOTAL_MISMATCH",
+      "severity": "warning",
+      "message": "Items plus tax and tip come to 29.56 but the total says 32.56."
+    }
+  ],
+  "raw_text": "\n{\n    \"merchant\": \"MAMA'S KITCHEN\",\n    \"currency\": \"USD\",\n    \"items\": [\n        {\"name\": \"Jollof Rice\", \"qty\": 2, \"unit_price\": 6.50, \"line_total\": 13.00},\n        {\"name\": \"Grilled Chicken\", \"qty\": 1, \"unit_price\": 8.00, \"line_total\": 8.00},\n        {\"name\": \"Fried Plantain\", \"qty\": 1, \"unit_price\": 3.50, \"line_total\": 3.50},\n        {\"name\": \"Soft Drink\", \"qty\": 2, \"unit_price\": 1.50, \"line_total\": 3.00}\n    ],\n    \"subtotal\": 27.50,\n    \"tax\": 2.06,\n    \"tip\": 0.00,\n    \"total\": 32.56\n}\n\n\n",
+  "elapsed_ms": 27927
+}

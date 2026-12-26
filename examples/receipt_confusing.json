@@ -1,0 +1,50 @@
+{
+  "receipt": {
+    "merchant": "TASTY BITES",
+    "currency": "USD",
+    "items": [
+      {
+        "name": "Rice",
+        "qty": 1,
+        "unit_price_cents": 500,
+        "line_total_cents": 500
+      },
+      {
+        "name": "Beans",
+        "qty": 1,
+        "unit_price_cents": 400,
+        "line_total_cents": 400
+      },
+      {
+        "name": "Grilled Fish",
+        "qty": 1,
+        "unit_price_cents": 700,
+        "line_total_cents": 700
+      },
+      {
+        "name": "Water",
+        "qty": 1,
+        "unit_price_cents": 100,
+        "line_total_cents": 100
+      }
+    ],
+    "subtotal_cents": 1600,
+    "tax_cents": 120,
+    "tip_cents": 0,
+    "total_cents": 1880
+  },
+  "issues": [
+    {
+      "code": "ITEMS_SUBTOTAL_MISMATCH",
+      "severity": "warning",
+      "message": "Items add up to 17.00 but the subtotal says 16.00."
+    },
+    {
+      "code": "TOTAL_MISMATCH",
+      "severity": "warning",
+      "message": "Items plus tax and tip come to 17.20 but the total says 18.80."
+    }
+  ],
+  "raw_text": "\n{\n    \"merchant\": \"TASTY BITES\",\n    \"currency\": \"USD\",\n    \"items\": [\n        {\"name\": \"Rice\", \"qty\": 1, \"unit_price\": 5.00, \"line_total\": 5.00},\n        {\"name\": \"Beans\", \"qty\": 1, \"unit_price\": 4.00, \"line_total\": 4.00},\n        {\"name\": \"Grilled Fish\", \"qty\": 1, \"unit_price\": 7.00, \"line_total\": 7.00},\n        {\"name\": \"Water\", \"qty\": 1, \"unit_price\": 1.00, \"line_total\": 1.00}\n    ],\n    \"subtotal\": 16.00,\n    \"tax\": 1.20,\n    \"tip\": 0.00,\n    \"total\": 18.80\n}\n\n\n",
+  "elapsed_ms": 28009
+}

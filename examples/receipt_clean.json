@@ -1,0 +1,33 @@
+{
+  "receipt": {
+    "merchant": "CORNER SHOP",
+    "currency": "USD",
+    "items": [
+      {
+        "name": "Milk",
+        "qty": 1,
+        "unit_price_cents": 300,
+        "line_total_cents": 300
+      },
+      {
+        "name": "Bread",
+        "qty": 2,
+        "unit_price_cents": 200,
+        "line_total_cents": 400
+      },
+      {
+        "name": "Eggs",
+        "qty": 1,
+        "unit_price_cents": 450,
+        "line_total_cents": 450
+      }
+    ],
+    "subtotal_cents": 1150,
+    "tax_cents": 92,
+    "tip_cents": 0,
+    "total_cents": 1242
+  },
+  "issues": [],
+  "raw_text": "\n{\n    \"merchant\": \"CORNER SHOP\",\n    \"currency\": \"USD\",\n    \"items\": [\n        {\n            \"name\": \"Milk\",\n            \"qty\": 1,\n            \"unit_price\": 3.00,\n            \"line_total\": 3.00\n        },\n        {\n            \"name\": \"Bread\",\n            \"qty\": 2,\n            \"unit_price\": 2.00,\n            \"line_total\": 4.00\n        },\n        {\n            \"name\": \"Eggs\",\n            \"qty\": 1,\n            \"unit_price\": 4.50,\n            \"line_total\": 4.50\n        }\n    ],\n    \"subtotal\": 11.50,\n    \"tax\": 0.92,\n    \"tip\": 0,\n    \"total\": 12.42\n}\n\n\n",
+  "elapsed_ms": 26725
+}

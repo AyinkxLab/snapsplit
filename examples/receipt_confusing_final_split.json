@@ -1,0 +1,42 @@
+﻿{
+    "people":  [
+                   {
+                       "name":  "You",
+                       "items":  [
+                                     {
+                                         "name":  "Rice",
+                                         "amount_cents":  500
+                                     },
+                                     {
+                                         "name":  "Grilled Fish",
+                                         "amount_cents":  350
+                                     }
+                                 ],
+                       "items_subtotal_cents":  850,
+                       "tax_share_cents":  64,
+                       "tip_share_cents":  85,
+                       "total_cents":  999
+                   },
+                   {
+                       "name":  "Friend",
+                       "items":  [
+                                     {
+                                         "name":  "Beans",
+                                         "amount_cents":  400
+                                     },
+                                     {
+                                         "name":  "Grilled Fish",
+                                         "amount_cents":  350
+                                     }
+                                 ],
+                       "items_subtotal_cents":  750,
+                       "tax_share_cents":  56,
+                       "tip_share_cents":  75,
+                       "total_cents":  881
+                   }
+               ],
+    "grand_total_cents":  1880,
+    "unassigned_warnings":  [
+
+                            ]
+}

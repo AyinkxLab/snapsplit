@@ -1,0 +1,50 @@
+﻿{
+    "people":  [
+                   {
+                       "name":  "You",
+                       "items":  [
+                                     {
+                                         "name":  "Jollof Rice",
+                                         "amount_cents":  1300
+                                     },
+                                     {
+                                         "name":  "Fried Plantain",
+                                         "amount_cents":  175
+                                     },
+                                     {
+                                         "name":  "Soft Drink",
+                                         "amount_cents":  150
+                                     }
+                                 ],
+                       "items_subtotal_cents":  1625,
+                       "tax_share_cents":  122,
+                       "tip_share_cents":  177,
+                       "total_cents":  1924
+                   },
+                   {
+                       "name":  "Friend",
+                       "items":  [
+                                     {
+                                         "name":  "Grilled Chicken",
+                                         "amount_cents":  800
+                                     },
+                                     {
+                                         "name":  "Fried Plantain",
+                                         "amount_cents":  175
+                                     },
+                                     {
+                                         "name":  "Soft Drink",
+                                         "amount_cents":  150
+                                     }
+                                 ],
+                       "items_subtotal_cents":  1125,
+                       "tax_share_cents":  84,
+                       "tip_share_cents":  123,
+                       "total_cents":  1332
+                   }
+               ],
+    "grand_total_cents":  3256,
+    "unassigned_warnings":  [
+
+                            ]
+}

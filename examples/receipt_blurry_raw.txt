@@ -1,0 +1,17 @@
+
+{
+    "merchant": "MAMA'S KITCHEN",
+    "currency": "USD",
+    "items": [
+        {"name": "Jollof Rice", "qty": 2, "unit_price": 6.50, "line_total": 13.00},
+        {"name": "Grilled Chicken", "qty": 1, "unit_price": 8.00, "line_total": 8.00},
+        {"name": "Fried Plantain", "qty": 1, "unit_price": 3.50, "line_total": 3.50},
+        {"name": "Soft Drink", "qty": 2, "unit_price": 1.50, "line_total": 3.00}
+    ],
+    "subtotal": 27.50,
+    "tax": 2.06,
+    "tip": 0.00,
+    "total": 32.56
+}
+
+

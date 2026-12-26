@@ -1,0 +1,50 @@
+﻿{
+    "people":  [
+                   {
+                       "name":  "You",
+                       "items":  [
+                                     {
+                                         "name":  "Milk",
+                                         "amount_cents":  150
+                                     },
+                                     {
+                                         "name":  "Bread",
+                                         "amount_cents":  200
+                                     },
+                                     {
+                                         "name":  "Eggs",
+                                         "amount_cents":  225
+                                     }
+                                 ],
+                       "items_subtotal_cents":  575,
+                       "tax_share_cents":  46,
+                       "tip_share_cents":  0,
+                       "total_cents":  621
+                   },
+                   {
+                       "name":  "Friend",
+                       "items":  [
+                                     {
+                                         "name":  "Milk",
+                                         "amount_cents":  150
+                                     },
+                                     {
+                                         "name":  "Bread",
+                                         "amount_cents":  200
+                                     },
+                                     {
+                                         "name":  "Eggs",
+                                         "amount_cents":  225
+                                     }
+                                 ],
+                       "items_subtotal_cents":  575,
+                       "tax_share_cents":  46,
+                       "tip_share_cents":  0,
+                       "total_cents":  621
+                   }
+               ],
+    "grand_total_cents":  1242,
+    "unassigned_warnings":  [
+
+                            ]
+}
